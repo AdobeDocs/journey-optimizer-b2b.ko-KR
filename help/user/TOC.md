@@ -1,10 +1,10 @@
 ---
 user-guide-title: Journey Optimizer B2B Edition 설명서
 user-guide-description: Adobe Journey Optimizer B2B Edition에 대해 알아보고, 기본 제공 생성형 AI와 업계 최고 수준의 자동화를 활용하여 계정 및 구매 그룹 여정을 조율하는 방법을 알아봅니다.
-source-git-commit: 81b4844bc7b333baaa2218639a542fefd512102f
+source-git-commit: d6d06ea60fad744b200e8c6ab19c16efe8a23d24
 workflow-type: tm+mt
-source-wordcount: '473'
-ht-degree: 78%
+source-wordcount: '480'
+ht-degree: 77%
 ---
 
 # Journey Optimizer B2B Edition 사용 안내서 {#user}
@@ -63,6 +63,9 @@ ht-degree: 78%
     + [외부 노드](./journeys/external-nodes.md)
   + [여정 세부 정보](./journeys/journey-details.md)
 + 여정 콘텐츠 {#journey-content}
+  + 채널 마케팅 관리 {#channel-marketing}
+    + [동의 개요](./content/channels-consent-preferences.md)
+    + [이메일 옵트아웃 정렬](./content/opt-out-alignment.md)
   + [SMS 채널](./content/sms-authoring.md)
   + [WhatsApp 채널](./content/whatsapp-authoring.md)
   + 이메일 채널 {#email-channel}
@@ -80,7 +83,6 @@ ht-degree: 78%
     + [웹 경험 디자인](./content/web-experience-design.md)
     + [단일 페이지 애플리케이션](./content/web-single-page-applications.md)
   + [사용자 정의 개인화 토큰](./content/personalization-my-tokens.md)
-  + [동의 환경 설정](./content/channels-consent-preferences.md)
 + 대상자 {#audiences}
   + [Experience Platform 대상](./audiences/account-audience-overview.md)
   + [외부 대상 타기팅](./audiences/target-external-audience.md)
