@@ -1,5 +1,5 @@
 ---
-title: 이메일 옵트아웃을 [!DNL Marketo Engage](으)로 정렬
+title: 이메일 옵트아웃을 [!DNL Marketo Engage] (으)로 정렬
 description: '[!DNL Journey Optimizer B2B Edition], [!DNL Experience Platform] 및 프로덕션 [!DNL Marketo Engage] 인스턴스 간에 이메일 구독 취소를 정렬하는 방법을 알아봅니다.'
 feature: Setup, Channels
 role: Admin, User
