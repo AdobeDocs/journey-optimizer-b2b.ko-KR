@@ -26,19 +26,19 @@ role_v2:
 topic_v2:
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: b5346fc612e8664b7ddbbf40f07789d0c4069117
+source-git-commit: 1d739148fbf05e510451628fe49892c016211d1b
 workflow-type: tm+mt
-source-wordcount: '1639'
+source-wordcount: '1650'
 ht-degree: 12%
 ---
 # 경험 이벤트 및 필드 선택
 
-관리자는 경험 이벤트 유니온 스키마 내에서 특정 Adobe Experience Platform(AEP) [경험 이벤트](https://experienceleague.adobe.com/ko/docs/experience-platform/xdm/classes/experienceevent){target="_blank"} 및 관련 필드를 선택할 수 있습니다. 선택 후 사용자는 의사 결정 규칙을 구성하여 이러한 경험 이벤트를 수신하여 실시간에 가까운 이벤트 데이터를 기반으로 동적이고 타깃팅된 캠페인 작업을 활성화할 수 있습니다.
+관리자는 경험 이벤트 유니온 스키마 내에서 특정 Adobe Experience Platform(AEP) [경험 이벤트](https://experienceleague.adobe.com/en/docs/experience-platform/xdm/classes/experienceevent){target="_blank"} 및 관련 필드를 선택할 수 있습니다. 선택 후 사용자는 의사 결정 규칙을 구성하여 이러한 경험 이벤트를 수신하여 실시간에 가까운 이벤트 데이터를 기반으로 동적이고 타깃팅된 캠페인 작업을 활성화할 수 있습니다.
 
 ![비디오](../../assets/do-not-localize/icon-video.svg){width="30"} [비디오 개요 보기](#overview-video)
 >[!PREREQUISITES]
 >
->Journey Optimizer B2B Edition에서 경험 이벤트 및 필드를 사용하려면 프로필이 활성화된 경험 이벤트 스키마가 필요합니다. 자세한 내용은 Experience Platform 자습서에서 [실시간 고객 프로필 활성화](https://experienceleague.adobe.com/ko/docs/platform-learn/getting-started-for-data-architects-and-data-engineers/enable-profiles){target="_blank"}를 참조하십시오.
+>Journey Optimizer B2B Edition에서 경험 이벤트 및 필드를 사용하려면 프로필이 활성화된 경험 이벤트 스키마가 필요합니다. 자세한 내용은 Experience Platform 자습서에서 [실시간 고객 프로필 활성화](https://experienceleague.adobe.com/en/docs/platform-learn/getting-started-for-data-architects-and-data-engineers/enable-profiles){target="_blank"}를 참조하십시오.
 
 여정에서 AEP Experience Event 사용은 두 단계 프로세스입니다.
 
@@ -69,7 +69,7 @@ ht-degree: 12%
 
 >[!NOTE]
 >
->_[!UICONTROL Standard]_, _[!UICONTROL Relational]_ 또는 _[!UICONTROL Events]_&#x200B;에 대한 XDM 필드를 선택할 때는 기본 데이터 형식(문자열, 정수, 실수, 부울)만 지원됩니다. 배열과 개체는 허용되지 않습니다.
+>_[!UICONTROL Standard]_, _[!UICONTROL Relational]_ 또는 _[!UICONTROL Events]_&#x200B;에 대한 XDM 필드를 선택할 때는 스칼라 데이터 형식만 지원됩니다. 배열, 맵 및 개체는 허용되지 않습니다. 지원되는 데이터 형식 및 해당 값 제한에 대해서는 [지원되는 필드 형식 및 제한](./xdm-field-management.md#field-types-limits)을 참조하십시오.
 
 >[!ENDSHADEBOX]
 
@@ -494,4 +494,4 @@ _[!UICONTROL 이벤트]_ 탭의 목록에 저장된 이벤트가 표시됩니다
 
 ## 개요 비디오
 
->[!VIDEO](https://video.tv.adobe.com/v/3448690/?captions=kor&learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3448637/?learn=on)

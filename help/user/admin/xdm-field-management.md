@@ -1,6 +1,6 @@
 ---
 title: XDM 필드 관리
-description: XDM 필드 관리를 사용하여 Journey Optimizer B2B edition에서 사용할 수 있는 데이터를 제어합니다.
+description: XDM 필드 관리를 사용하여 Journey Optimizer B2B Edition에서 사용할 수 있는 데이터를 제어합니다.
 feature: Data Management, Integrations
 role: User
 exl-id: 4f0f2c79-3831-47ab-b5ed-d5534be000d5
@@ -30,20 +30,18 @@ topic_v2:
     internal-label: Administration
 autotag-review: 2026-03-27T22:30:01.860Z
 TQID: https://experienceleague.adobe.com/csxH8-xWFB4SJT7s5Omra8tNnz4VsiJuNr3Ujzt-YC4
-source-git-commit: d7237ad4dfb17b8177315d942bb273422153ce23
+source-git-commit: d2a9548d3dd6c9b5e7b372399585d9586afe2091
 workflow-type: tm+mt
-source-wordcount: 1140
-ht-degree: 70%
-
+source-wordcount: '1327'
+ht-degree: 61%
 ---
-
 # XDM 필드 관리
 
-XDM(경험 데이터 모델) 필드는 [!DNL Journey Optimizer B2B Edition] 응용 프로그램에 데이터를 제공하는 스키마 요소입니다. 여정 노드, 구매 그룹 및 이메일 개인화 및 조건부 콘텐츠와 같은 콘텐츠 기능에 대한 필터 및 제약 조건으로 XDM 필드를 사용합니다.
+XDM(경험 데이터 모델) 필드는 [!DNL Journey Optimizer B2B Edition] 응용 프로그램에 데이터를 제공하는 스키마 요소입니다. 여정 노드와 구매 그룹에서 필터 및 제약 조건으로, 그리고 이메일 개인화 및 조건부 콘텐츠와 같은 콘텐츠 기능에 XDM 필드를 사용합니다.
 
 스키마는 표준 XDM 프로필을 기반으로 필드를 정의합니다. 표준 XDM 구성에는 개인 프로필, 비즈니스 계정 및 경험 이벤트가 포함됩니다. 또한 관계형 스키마는 기존의 관계형 데이터베이스와 유사하게 구조화된 데이터를 모델링할 수 있는 필드를 정의합니다.
 
-Adobe Experience Platform(AEP) 스키마에는 일반적으로 복잡한 계층의 많은 필드가 포함됩니다. XDM 스키마 트리 트래버스에는 시간이 소요됩니다. XDM 필드 관리는 여정, 구매 그룹 및 개인화와 관련된 필드만 표시하여 필드 선택을 간소화합니다.  관리자는 읽기 전용 또는 편집 가능한 필드를 포함하여 Journey Optimizer B2B edition에서 사용하도록 이러한 필드를 활성화합니다.
+Adobe Experience Platform(AEP) 스키마에는 일반적으로 복잡한 계층의 많은 필드가 포함됩니다. XDM 스키마 트리를 탐색하는 데는 시간이 걸립니다. XDM 필드 관리는 여정, 구매 그룹 및 개인화와 관련된 필드만 표시하여 필드 선택을 간소화합니다.  관리자는 이러한 필드를 Journey Optimizer B2B Edition에서 사용할 수 있도록 활성화하며, 어떤 필드가 읽기 전용인지 또는 편집 가능한지도 지정합니다.
 
 XDM을 이해하고 데이터 엔지니어 또는 B2B 고객 데이터 플랫폼(CDP) 데이터 모델링 이해 당사자와 공동 작업하는 관리자는 다음 단계를 사용하여 [!DNL Journey Optimizer B2B Edition]에 대한 XDM 필드를 구성합니다.
 
@@ -57,6 +55,25 @@ XDM을 이해하고 데이터 엔지니어 또는 B2B 고객 데이터 플랫폼
 
    * **[!UICONTROL 이벤트]** 탭을 사용하여 [특정 AEP Experience 이벤트 및 관련 필드를 선택](./configure-aep-events.md)하여 여정 이벤트 노드에 사용하십시오.
 
+## 지원되는 필드 유형 및 제한 {#field-types-limits}
+
+[!DNL Journey Optimizer B2B Edition]은(는) 선택한 각 XDM 필드를 호환되는 필드 형식에 매핑합니다. 대상 유형은 XDM 스키마보다 엄격한 제한을 가질 수 있습니다. 예를 들어 XDM 문자열 필드에는 기본 길이 제한이 없지만 [!DNL Journey Optimizer B2B Edition]은(는) 문자열 값을 255자 또는 2,000자로 제한합니다.
+
+다음 표에는 지원되는 XDM 유형과 해당 값에 적용되는 제한이 나와 있습니다.
+
+| XDM 유형 | Journey Optimizer B2B Edition 유형 | 제한 |
+| --- | --- | --- |
+| 문자열 | 문자열 | [기본 XDM 필드](./field-mapping.md)의 경우 255자. 기타 관리되는 필드의 경우 2,000자. |
+| 숫자(더블) | 부동 | 소수점 값은 반올림될 수 있습니다. |
+| 정수, 긴, 짧은, 바이트 | 정수 | -2,147,483,648~2,147,483,647 |
+| 부울 | 부울 | `true` 또는 `false` |
+| 일자 | 일자 | 1000년~9999년 |
+| 날짜/시간 | 날짜/시간 | 1000년~9999년 |
+
+개체, 맵 및 배열 유형은 지원되지 않습니다. 열거형 필드는 해당 기본 형식의 제한을 사용합니다. 예를 들어 문자열 열거형 필드는 문자열 제한을 사용합니다.
+
+사용자 지정 문자열 속성의 경우 2,000자가 넘는 값이 트리밍됩니다. 계정 및 영업 기회 동기화가 한도 초과 값을 거부합니다(오류 610).
+
 ## 필드 선택
 
 >[!IMPORTANT]
@@ -65,8 +82,9 @@ XDM을 이해하고 데이터 엔지니어 또는 B2B 고객 데이터 플랫폼
 
 필드를 선택하려면 다음 지침을 사용하십시오.
 
+* [지원되는 필드 형식](#field-types-limits)이 있는 필드만 선택하고 해당 값이 각 형식에 대한 제한 내에 있는지 확인하십시오.
 * 스키마가 여정에서 사용된 후에만 새 필드를 추가할 수 있습니다.
-* 필드 유형을 삭제, 이름 변경 또는 변경하면 여정 기능에 문제가 발생할 수 있습니다. 스키마를 조작할 때 주의하십시오.
+* 필드를 삭제하거나 이름을 바꾸거나 필드 유형을 변경하면 여정 기능에 문제가 발생할 수 있습니다. 스키마를 조작할 때 주의하십시오.
 * 스키마 이름을 바꾸거나 삭제하거나 관계형 스키마의 키를 수정하지 마십시오.
 
 ### 표준 스키마
@@ -113,7 +131,7 @@ _[!UICONTROL 표준]_ 탭에서 표준 클래스에 대한 _관리되는 필드_
 
 **[!UICONTROL 계정 프로필 업데이트]** 또는 **[!UICONTROL 개인 프로필 업데이트]** 여정 작업을 통해 수정할 필드를 선택하려면 업데이트할 수 있는 필드를 설정하십시오.
 
-업데이트할 수 있는 필드를 구성하려면 먼저 해당 필드가 사용자 지정 데이터 세트에 있어야 합니다. 사용자 지정 데이터 집합 워크플로에 대한 설명은 [데이터 집합 만들기 및 데이터 수집](https://experienceleague.adobe.com/ko/docs/journey-optimizer-learn/tutorials/data-management/create-datasets-and-ingest-data#){target="_blank"}을 참조하고 **[!UICONTROL 스키마에서 데이터 집합 만들기]** 옵션을 사용하십시오. 이 데이터 세트는 업데이트할 수 있는 필드를 분리하는 데 사용됩니다. 업데이트할 수 있는 모든 필드는 이 데이터 세트에 있어야 합니다.
+업데이트할 수 있는 필드를 구성하려면 먼저 해당 필드가 사용자 지정 데이터 세트에 있어야 합니다. 사용자 지정 데이터 집합 워크플로에 대한 설명은 [데이터 집합 만들기 및 데이터 수집](https://experienceleague.adobe.com/en/docs/journey-optimizer-learn/tutorials/data-management/create-datasets-and-ingest-data#){target="_blank"}을 참조하고 **[!UICONTROL 스키마에서 데이터 집합 만들기]** 옵션을 사용하십시오. 이 데이터 세트는 업데이트할 수 있는 필드를 분리하는 데 사용됩니다. 업데이트할 수 있는 모든 필드는 이 데이터 세트에 있어야 합니다.
 
 >[!IMPORTANT]
 >
@@ -134,7 +152,7 @@ _[!UICONTROL 표준]_ 탭에서 표준 클래스에 대한 _관리되는 필드_
 
 ### 관계형 스키마
 
-관계형 스키마를 사용하면 사용자 정의 데이터 클래스를 생성할 수 있습니다. 여러 데이터 세트에 액세스하여 데이터 요구 사항에 맞게 클래스를 만들 수 있습니다. 여정 결정 및 전자 메일 개인화에서 구매, 라이선스 및 이벤트 등록과 같은 비즈니스 엔터티에 대해 [관계형 스키마](https://experienceleague.adobe.com/ko/docs/experience-platform/xdm/schema/relational#)를 사용하십시오. 스키마당 최대 20개의 스키마와 최대 50개의 필드를 선택할 수 있습니다.
+관계형 스키마를 사용하면 사용자 정의 데이터 클래스를 생성할 수 있습니다. 여러 데이터 세트에 액세스하여 데이터 요구 사항에 맞게 클래스를 만들 수 있습니다. 여정 결정 및 전자 메일 개인화에서 구매, 라이선스 및 이벤트 등록과 같은 비즈니스 엔터티에 대해 [관계형 스키마](https://experienceleague.adobe.com/en/docs/experience-platform/xdm/schema/relational#)를 사용하십시오. 스키마당 최대 20개의 스키마와 최대 50개의 필드를 선택할 수 있습니다.
 
 구성된 관계형 스키마 및 필드의 사용을 지원하는 여러 기능이 있습니다.
 
