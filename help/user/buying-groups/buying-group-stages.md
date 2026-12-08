@@ -26,7 +26,7 @@ level_v2:
 topic_v2:
   - id: d9b663ab-b785-4c49-8fc3-d3dda520c908
     internal-label: Automated decisioning
-source-git-commit: 21fbce544faf291ad01a3301a9981add95442097
+source-git-commit: 77228c1dddcf4a22335b3c5725e996e40c61a9cd
 workflow-type: tm+mt
 source-wordcount: '2326'
 ht-degree: 2%
@@ -387,4 +387,4 @@ Status - Live, Draft. If a draft stage model is Published, then its status is up
 
 ## 개요 비디오
 
->[!VIDEO](https://video.tv.adobe.com/v/3448701/?captions=kor&learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3509253/?learn=on)

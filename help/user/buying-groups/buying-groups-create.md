@@ -1,6 +1,6 @@
 ---
 title: 구매 그룹 만들기
-description: Journey Optimizer B2B edition에서 타깃팅된 계정 여정에 대한 솔루션 관심 분야 및 계정 대상을 선택하여 자동화된 구매 그룹을 생성합니다.
+description: Journey Optimizer B2B Edition에서 타깃팅된 계정 여정에 대한 솔루션 관심 분야 및 계정 대상을 선택하여 자동화된 구매 그룹을 생성합니다.
 feature: Buying Groups
 role: User
 exl-id: 60d0a5f3-cd12-4c36-bdc4-c37c4913ac0a
@@ -20,13 +20,11 @@ level_v2:
     internal-label: Beginner
 autotag-review: 2026-03-30T21:45:20.382Z
 TQID: https://experienceleague.adobe.com/qHzxSCz9m5JzAbc6g0v2y5m4nXs7O2-TALzA-PjA3GE
-source-git-commit: 9baf03a1ddc1733385b0398ffadde8f548c431cc
+source-git-commit: 77228c1dddcf4a22335b3c5725e996e40c61a9cd
 workflow-type: tm+mt
-source-wordcount: 281
+source-wordcount: '281'
 ht-degree: 3%
-
 ---
-
 # 구매 그룹 만들기
 
 구매 그룹이 만들어지면 [솔루션 관심 분야](./solution-interests.md)를 통해 계정 여정에서 사용할 수 있습니다.
@@ -81,4 +79,4 @@ Remove a member of the buying group.
 
 ## 사용 방법 비디오
 
->[!VIDEO](https://video.tv.adobe.com/v/3451768/?captions=kor&learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3509254/?learn=on)
