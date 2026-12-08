@@ -26,9 +26,9 @@ role_v2:
 topic_v2:
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: b5346fc612e8664b7ddbbf40f07789d0c4069117
+source-git-commit: 1d739148fbf05e510451628fe49892c016211d1b
 workflow-type: tm+mt
-source-wordcount: '1639'
+source-wordcount: '1650'
 ht-degree: 12%
 ---
 # 경험 이벤트 및 필드 선택
@@ -69,7 +69,7 @@ ht-degree: 12%
 
 >[!NOTE]
 >
->_[!UICONTROL Standard]_, _[!UICONTROL Relational]_ 또는 _[!UICONTROL Events]_&#x200B;에 대한 XDM 필드를 선택할 때는 기본 데이터 형식(문자열, 정수, 실수, 부울)만 지원됩니다. 배열과 개체는 허용되지 않습니다.
+>_[!UICONTROL Standard]_, _[!UICONTROL Relational]_ 또는 _[!UICONTROL Events]_&#x200B;에 대한 XDM 필드를 선택할 때는 스칼라 데이터 형식만 지원됩니다. 배열, 맵 및 개체는 허용되지 않습니다. 지원되는 데이터 형식 및 해당 값 제한에 대해서는 [지원되는 필드 형식 및 제한](./xdm-field-management.md#field-types-limits)을 참조하십시오.
 
 >[!ENDSHADEBOX]
 
