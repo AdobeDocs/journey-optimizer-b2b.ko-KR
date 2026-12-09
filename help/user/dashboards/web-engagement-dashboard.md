@@ -34,7 +34,7 @@ topic_v2:
 source-git-commit: 33d5362f38ad8230c124c787ec99f70ce63447c4
 workflow-type: tm+mt
 source-wordcount: '605'
-ht-degree: 9%
+ht-degree: 13%
 ---
 # 웹 참여 대시보드
 
@@ -87,7 +87,7 @@ _웹 참여 대시보드_&#x200B;에 액세스하려면 왼쪽 탐색에서 **[!
 >[!CONTEXTUALHELP]
 >id="ajo-b2b_web_engagement_page_views_by_region"
 >title="계정 지역별 페이지 조회수"
->abstract="활성 연결된 계정의 지리적 영역별 페이지 보기 수입니다."
+>abstract="활성 연결 계정의 지리적 지역별 페이지 조회수입니다."
 
 이 시각화는 활성 계정 연결이 있는 보기에 대한 계정 영역별 페이지 보기 횟수를 표시합니다. 이를 사용하여 지역 간 웹 활동을 비교할 수 있습니다. 다음 세부 정보를 보려면 차트의 막대 위로 마우스를 가져갑니다.
 
@@ -101,7 +101,7 @@ _웹 참여 대시보드_&#x200B;에 액세스하려면 왼쪽 탐색에서 **[!
 >[!CONTEXTUALHELP]
 >id="ajo-b2b_web_engagement_page_views_by_industry"
 >title="계정 산업별 페이지 조회수"
->abstract="활성 연결 계정의 산업 분류별 페이지 보기 개수."
+>abstract="활성 연결 계정의 업종 분류별 페이지 조회수입니다."
 
 이 시각화는 활성 계정 연결이 있는 보기에 대한 계정 산업별 페이지 보기 횟수를 표시합니다. 이를 사용하여 업계 간 웹 활동을 비교할 수 있습니다. 다음 세부 정보를 보려면 차트의 막대 위로 마우스를 가져갑니다.
 
