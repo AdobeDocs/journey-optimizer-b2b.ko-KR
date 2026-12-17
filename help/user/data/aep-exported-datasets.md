@@ -23,9 +23,9 @@ topic_v2:
   - id: df401a2a-327d-468c-a5e4-b7b7ccd071a0
     internal-label: Data integration
 autotag-review: '2026-09-29T00:00:00.000Z'
-source-git-commit: ddeb4c1a777efa3449470a32784065a14eb6e7d1
+source-git-commit: 714fcbbd652b0f17461b0575f6683eb75bd91d59
 workflow-type: tm+mt
-source-wordcount: '4862'
+source-wordcount: '4889'
 ht-degree: 6%
 ---
 
@@ -38,6 +38,8 @@ ht-degree: 6%
 **`AJOB2B-<datasetVersion>-<entity>`**
 
 여기에서 `<entity>`은(는) `person`, `account_relational` 또는 `person_event` 등의 정보를 설명합니다. `<datasetVersion>`은(는) 데이터 집합의 필드 정의 버전을 식별합니다. 섹션 머리글에는 문서화된 이름이 표시되며 [!DNL Experience Platform] 환경에는 이전 버전도 포함될 수 있습니다.
+
+이러한 데이터 세트를 사용하여 여정 멤버십, 기록된 여정 단계, 활동 타임라인, 계정 세부 정보 및 구매 그룹을 분석하려면 [데이터 세트 쿼리](./aep-query-examples.md)의 [!DNL Query Service] 예제를 참조하십시오.
 
 이러한 내보내기를 지원하는 네임스페이스 및 스키마 설정에 대해서는 [B2B 네임스페이스 및 스키마](./namespaces-schemas.md)를 참조하십시오.
 
@@ -70,7 +72,7 @@ ht-degree: 6%
 | 직원 및 해당 이메일 환경 설정 | `person` |
 | 계정 세부 정보 및 개인 연락처 세부 정보 | `account_relational`, `person_relational` |
 | 계정과 연계된 사용자 | `account_member`, `account_person` |
-| 구매 그룹, 해당 구성원 및 상태 변경 | `buying_group`, `buying_group_member`, `buying_group_event` |
+| 구매 그룹, 해당 멤버, 상태 및 단계 변경 | `buying_group`, `buying_group_member`, `buying_group_event` |
 | 계정 여정 및 참여 계정 | `account_journey`, `account_journey_member`, `account_event` |
 | 개인 여정 및 참여 사용자 | `person_journey`, `person_journey_member` |
 | 여정 내 단계 | `account_journey_node`, `person_journey_node`, `journey_node` |
@@ -80,7 +82,7 @@ ht-degree: 6%
 
 +++엔티티 관계 다이어그램
 
-[!DNL Adobe Experience Platform]![&#128279;](./assets/ajo-b2b-data-model.svg)(으)로 내보낸 데이터 세트에 대한 엔터티 관계 다이어그램
+[!DNL Adobe Experience Platform]](./assets/ajo-b2b-data-model.svg)(으)로 내보낸 데이터 세트에 대한 ![엔터티 관계 다이어그램
 
 +++
 
@@ -99,9 +101,9 @@ ht-degree: 6%
 | `personKey.sourceKey` |  | 관련 레코드를 일치시키는 데 사용되는 전체 개인 식별자. |
 | `identityMap` |  | 연결된 데이터에서 [!DNL Experience Platform]이(가) 같은 사람을 인식하는 데 도움이 되는 다른 식별자입니다. |
 | `consents.marketing.email.val` |  | 이메일 마케팅 환경 설정: `n`은(는) 옵트아웃을 나타내며, `y`은(는) 이 필드에 옵트아웃이 기록되지 않았음을 나타냅니다. 이 필드만으로는 마케팅 이메일을 보낼 수 있는 권한을 설정하지 않습니다. |
-| `consents.marketing.email.time` |  | 이메일 환경 설정을 마지막으로 업데이트한 날짜 및 시간입니다. |
+| `consents.marketing.email.time` |  | 내보낸 이메일 환경 설정에 사용된 개인 레코드 업데이트 시간. 이메일 환경 설정 자체가 변경되었을 때는 꼭 그렇지는 않습니다. |
 | `consents.marketing.email.reason` |  | 제공된 경우 옵트아웃에 대한 사유(구독을 취소한 경우에만 설정됨). |
-| `isDeleted` |  | 이 개인 레코드가 삭제된 것으로 표시되는지 여부. |
+| `isDeleted` |  | 개인 레코드가 삭제된 것으로 표시되는지 여부. 이 플래그는 [!DNL Real-Time Customer Profile] 삭제 요청이 아닙니다. |
 
 >[!NOTE]
 >
@@ -125,7 +127,7 @@ ht-degree: 6%
 
 ## `AJOB2B-1_5_4-buying_group`
 
-각 기록은 이름, 상태, 솔루션 관심도, 참여 및 완성도 점수를 포함하여 계정과 연결된 구매 그룹을 설명합니다. 구매 그룹 단계는 현재 채워져 있지 않습니다.
+각 레코드는 이름, 상태, 현재 단계, 솔루션 관심도, 참여 및 완성도 점수를 포함하여 계정과 연결된 구매 그룹을 설명합니다.
 
 **형식:** 관련 레코드 형식
 
@@ -138,13 +140,9 @@ ht-degree: 6%
 | `accountID` | `AJOB2B-1_5_4-account_relational`(`_id`)과(와) 일치 | 관련 계정 식별자. |
 | `solutionInterest` |  | 솔루션 관심 레이블. |
 | `buyingGroupStatus` |  | 상태. |
-| `buyingGroupStage` |  | 구매 그룹 단계 이름. |
+| `buyingGroupStage` |  | 단계 및 승인된 단계 버전을 사용할 수 있는 경우 현재 단계 이름. |
 | `isDeleted` |  | 이 레코드가 삭제된 것으로 표시되는지 여부. |
 | `lastUpdatedDate` |  | 마지막 수정 시간. |
-
->[!NOTE]
->
->**가용성 참고 사항:** `buyingGroupStage`이(가) 현재 비어 있습니다. 단계별로 구매 그룹을 필터링하거나 그룹화하는 데 사용하지 마십시오.
 
 ## `AJOB2B-1_5_4-buying_group_member`
 
@@ -273,7 +271,7 @@ ht-degree: 6%
 
 `eventType`에서 발생한 일에 대한 정보를 제공합니다. 다음 표에서는 각 활동 유형에 대한 필드를 설명합니다.
 
-`lastUpdatedDate`은(는) 현재 이러한 이벤트에 대해 채워져 있지 않습니다. 활동 날짜에 `timestamp`을(를) 사용합니다.
+`timestamp`은(는) 활동의 날짜입니다. `lastUpdatedDate`은(는) 레코드의 최신 데이터 업데이트입니다.
 
 ### 여정(`account.addAccountToJourney`)에 추가된 계정
 
@@ -286,7 +284,7 @@ ht-degree: 6%
 | `journeyID` | `AJOB2B-1_5_4-account_journey`(`_id`)과(와) 일치 | 여정 식별자. |
 | `journeyNodeID` | `AJOB2B-1_5_4-account_journey_node`(`_id`)과(와) 일치 | 여정 노드 식별자. |
 | `buyingGroupID` | `AJOB2B-1_5_4-buying_group`(`_id`)과(와) 일치 | 여정 추가가 구매 그룹 속성인 경우 구매 그룹 식별자. |
-| `lastUpdatedDate` |  | 업데이트 시간을 기록합니다. 현재 비어 있습니다. 활동 날짜에 타임스탬프를 사용하십시오. |
+| `lastUpdatedDate` |  | 레코드에 대한 최신 데이터 업데이트. |
 
 ### 여정(`account.removeAccountFromJourney`)에서 제거된 계정
 
@@ -299,7 +297,7 @@ ht-degree: 6%
 | `journeyID` | `AJOB2B-1_5_4-account_journey`(`_id`)과(와) 일치 | 여정 식별자. |
 | `journeyNodeID` | `AJOB2B-1_5_4-account_journey_node`(`_id`)과(와) 일치 | 여정 노드 식별자. |
 | `buyingGroupID` | `AJOB2B-1_5_4-buying_group`(`_id`)과(와) 일치 | 여정 제거가 구매 그룹 속성인 경우 구매 그룹 식별자. |
-| `lastUpdatedDate` |  | 업데이트 시간을 기록합니다. 현재 비어 있습니다. 활동 날짜에 타임스탬프를 사용하십시오. |
+| `lastUpdatedDate` |  | 레코드에 대한 최신 데이터 업데이트. |
 
 ### 여정 단계(`account.changeAccountJourneyNode`) 간에 이동한 계정
 
@@ -311,15 +309,17 @@ ht-degree: 6%
 | `accountID` | `AJOB2B-1_5_4-account_relational`(`_id`)과(와) 일치 | 계정 식별자. |
 | `journeyID` | `AJOB2B-1_5_4-account_journey`(`_id`)과(와) 일치 | 여정 식별자. |
 | `journeyNodeID` | `AJOB2B-1_5_4-account_journey_node`(`_id`)과(와) 일치 | 여정 노드 식별자. |
-| `previousJourneyNodeID` | `AJOB2B-1_5_4-account_journey_node`(`_id`)을 참조합니다. 값이 일치하지 않을 수 있습니다. | 이전 여정 단계의 식별자. 이 값은 해당 단계 레코드와 일치하지 않을 수 있습니다. 레코드 연결에만 의존하지 마십시오. |
+| `previousJourneyNodeID` | `AJOB2B-1_5_4-account_journey_node`(`_id`)과(와) 일치 | 계정이 단계 사이를 이동할 때 이전 여정 단계의 식별자. |
 | `buyingGroupID` | `AJOB2B-1_5_4-buying_group`(`_id`)과(와) 일치 | 노드 변경이 구매 그룹 속성인 경우 구매 그룹 식별자. |
-| `lastUpdatedDate` |  | 업데이트 시간을 기록합니다. 현재 비어 있습니다. 활동 날짜에 타임스탬프를 사용하십시오. |
+| `lastUpdatedDate` |  | 레코드에 대한 최신 데이터 업데이트. |
 
 ## `AJOB2B-1_5_4-buying_group_event`
 
-각 레코드는 신규 상태 및 변경 시기를 포함하여 구매 그룹의 상태 변경을 캡처합니다. 새 단계 필드는 현재 채워져 있지 않습니다.
+각 레코드는 새 값과 변경 시기를 포함하여 구매 그룹의 상태 또는 단계에 대한 변경 사항을 캡처합니다.
 
 **형식:** 관련 레코드 형식
+
+`eventType`은(는) 변경 종류를 식별합니다. 상태 변경을 보고하려면 `newStatus`을(를) 사용하고 단계 변경을 보고하려면 `newStage`을(를) 사용하십시오. 다음 표에서는 각 변경 유형에 대한 필드를 설명합니다.
 
 ### 구매 그룹 상태가 변경됨(`buyingGroup.changeStatus`)
 
@@ -330,12 +330,18 @@ ht-degree: 6%
 | `timestamp` |  | 활동이 발생한 시간. |
 | `buyingGroupID` | `AJOB2B-1_5_4-buying_group`(`_id`)과(와) 일치 | 구매 그룹 식별자. |
 | `newStatus` |  | 새 상태 값입니다. |
-| `newStage` |  | 새로운 구매 그룹 단계. 현재 비어 있습니다. |
 | `lastUpdatedDate` |  | 업데이트 시간을 기록합니다. |
 
->[!NOTE]
->
->**가용성 참고 사항:** `newStatus`을(를) 사용하여 상태 변경 내용을 보고합니다. `newStage`은(는) 현재 비어 있으므로 단계 변경을 보고하지 마십시오.
+### 구매 그룹 단계가 변경됨(`buyingGroup.changeStage`)
+
+| 필드 이름 | 관계 | 설명 내용 |
+|------------|-------------|-------------|
+| `_id` | 레코드 ID | 활동 식별자. |
+| `eventType` |  | `buyingGroup.changeStage`. |
+| `timestamp` |  | 활동이 발생한 시간. |
+| `buyingGroupID` | `AJOB2B-1_5_4-buying_group`(`_id`)과(와) 일치 | 구매 그룹 식별자. |
+| `newStage` |  | 변경이 발생했을 때 새로운 단계 이름이 기록되었습니다. |
+| `lastUpdatedDate` |  | 업데이트 시간을 기록합니다. |
 
 ## `AJOB2B-1_5-person_event`
 
